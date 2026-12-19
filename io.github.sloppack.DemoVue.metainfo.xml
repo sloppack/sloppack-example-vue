@@ -15,6 +15,12 @@
     <p xml:lang="fr">Ouvrez cette démo Vue dans votre navigateur. Modifiez la composition avec le curseur et enregistrez votre création au format SVG.</p>
   </description>
   <launchable type="url">https://sloppack.github.io/sloppack-example-vue/</launchable>
+  <url type="homepage">https://sloppack.github.io/sloppack-example-vue/</url>
+  <icon type="remote">https://sloppack.github.io/pack.svg</icon>
+  <categories>
+    <category>Graphics</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
   <screenshots>
     <screenshot type="default">
       <caption>Signal Garden · Vue</caption>
