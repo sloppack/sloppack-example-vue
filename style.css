@@ -1,0 +1,14 @@
+:root { --ink: #93f9ab; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0a0b16; color: #f9f7ff; font: 16px system-ui, sans-serif; }
+main { max-width: 980px; margin: auto; padding: 5vh 5vw; }
+header, footer, label { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+header, footer { color: var(--ink); font: bold 13px monospace; letter-spacing: .08em; }
+h1 { margin: 26px 0 4px; font-size: clamp(42px, 7vw, 80px); letter-spacing: -.06em; }
+p { color: #c0bbd6; margin: 0 0 22px; }
+svg { display: block; width: 100%; max-height: 56vh; border: 1px solid #39364d; background: #121324; border-radius: 18px; }
+label { margin: 24px 0; font-weight: 600; }
+input { flex: 1; min-width: 40px; accent-color: var(--ink); cursor: pointer; }
+output { min-width: 3ch; color: var(--ink); font-variant-numeric: tabular-nums; }
+a { color: inherit; }
+button { color: #101020; background: var(--ink); padding: 10px 18px; border-radius: 20px; font: inherit; cursor: pointer; border: 0; }
