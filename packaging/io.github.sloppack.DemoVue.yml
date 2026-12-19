@@ -1,0 +1,30 @@
+# The built page (dist/, from the Pages build) in a small GTK and WebKit window.
+# flatpak-builder --user --install-deps-from=flathub --force-clean --install build-dir packaging/io.github.sloppack.DemoVue.yml
+app-id: io.github.sloppack.DemoVue
+runtime: org.gnome.Platform
+runtime-version: '50'
+sdk: org.gnome.Sdk
+command: io.github.sloppack.DemoVue
+finish-args:
+  # Its own window; no network, no files (saving goes through the file chooser portal).
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  - --device=dri
+modules:
+  - name: demo
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 sloppack-demo.py /app/lib/sloppack-demo.py
+      - install -Dm755 io.github.sloppack.DemoVue.sh /app/bin/io.github.sloppack.DemoVue
+      - install -Dm644 io.github.sloppack.DemoVue.desktop /app/share/applications/io.github.sloppack.DemoVue.desktop
+      - install -Dm644 io.github.sloppack.DemoVue.svg /app/share/icons/hicolor/scalable/apps/io.github.sloppack.DemoVue.svg
+      - install -Dm644 io.github.sloppack.DemoVue.metainfo.xml /app/share/metainfo/io.github.sloppack.DemoVue.metainfo.xml
+      - mkdir -p /app/share/sloppack-demo && cp -r www/. /app/share/sloppack-demo/
+    sources:
+      - {type: dir, path: ../dist, dest: www}
+      - {type: file, path: sloppack-demo.py}
+      - {type: file, path: io.github.sloppack.DemoVue.sh}
+      - {type: file, path: io.github.sloppack.DemoVue.desktop}
+      - {type: file, path: ../io.github.sloppack.DemoVue.svg}
+      - {type: file, path: ../io.github.sloppack.DemoVue.metainfo.xml}

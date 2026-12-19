@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<component type="web-application">
+<component type="desktop-application">
   <id>io.github.sloppack.DemoVue</id>
   <name>Demo · Signal Garden</name>
   <metadata_license>CC0-1.0</metadata_license>
@@ -13,10 +13,13 @@
     <p xml:lang="de">Öffne diese Demo mit Vue im Browser. Verändere die Komposition mit dem Schieberegler und speichere dein Bild als SVG.</p>
     <p xml:lang="es">Abre esta demo de Vue en tu navegador. Modifica la composición con el control deslizante y guarda tu obra en SVG.</p>
     <p xml:lang="fr">Ouvrez cette démo Vue dans votre navigateur. Modifiez la composition avec le curseur et enregistrez votre création au format SVG.</p>
+    <p>Install it as a small desktop app, or open it in the browser.</p>
+    <p xml:lang="de">Installiere sie als kleine Desktop-App oder öffne sie im Browser.</p>
+    <p xml:lang="es">Instálala como una pequeña aplicación de escritorio o ábrela en el navegador.</p>
+    <p xml:lang="fr">Installez-la comme petite application de bureau ou ouvrez-la dans le navigateur.</p>
   </description>
-  <launchable type="url">https://sloppack.github.io/sloppack-example-vue/</launchable>
+  <launchable type="desktop-id">io.github.sloppack.DemoVue.desktop</launchable>
   <url type="homepage">https://sloppack.github.io/sloppack-example-vue/</url>
-  <icon type="remote">https://sloppack.github.io/pack.svg</icon>
   <categories>
     <category>Graphics</category>
   </categories>
@@ -27,4 +30,9 @@
       <image type="source">https://raw.githubusercontent.com/sloppack/sloppack-example-vue/d39717634691b66c03d07ec2ab60a2ad72fc0183/preview.png</image>
     </screenshot>
   </screenshots>
+  <releases>
+    <release version="1.0.0" date="2026-12-19">
+      <description><p>The demo as a desktop app (Flatpak).</p></description>
+    </release>
+  </releases>
 </component>

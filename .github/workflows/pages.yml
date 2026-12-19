@@ -1,24 +1,86 @@
 name: Build and exhibit
+# The page on GitHub Pages, and the same page as a signed Flatpak (desktop app) in flatpak/ on the
+# same site, published as sloppack describes (https://sloppack.github.io/AGENTS.md). Signing needs the
+# secret FLATPAK_GPG_PRIVATE_KEY; without it the page is still deployed, without the Flatpak.
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency: pages
+env:
+  APP_ID: io.github.sloppack.DemoVue
 jobs:
-  exhibit:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: "24"}
       - run: npm ci && npm run build
+      - uses: actions/upload-artifact@v4
+        with: {name: dist, path: dist}
+
+  flatpak:
+    needs: [build]
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-50
+      options: --privileged
+    env:
+      GPG_PRIVATE_KEY: ${{ secrets.FLATPAK_GPG_PRIVATE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: dist, path: dist}
+      - name: Import signing key
+        if: env.GPG_PRIVATE_KEY != ''
+        run: |
+          export GNUPGHOME=$(mktemp -d)
+          echo "GNUPGHOME=$GNUPGHOME" >> "$GITHUB_ENV"
+          echo "$GPG_PRIVATE_KEY" | gpg --batch --import
+          KEY=$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr/ {print $10; exit}')
+          gpg --export "$KEY" > public.gpg
+          echo "GPG_ARGS=--gpg-sign=$KEY" >> "$GITHUB_ENV"
+      - name: Build
+        run: |
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak-builder --user --install-deps-from=flathub --disable-rofiles-fuse --force-clean \
+            --default-branch=stable --repo=repo $GPG_ARGS build-dir packaging/$APP_ID.yml
+          flatpak build-update-repo --prune $GPG_ARGS repo
+          tar -cf flatpak-repo.tar repo $( [ -f public.gpg ] && echo public.gpg )
+      - uses: actions/upload-artifact@v4
+        with: {name: flatpak-repo, path: flatpak-repo.tar}
+
+  exhibit:
+    needs: [build, flatpak]
+    runs-on: ubuntu-latest
+    permissions: {pages: write, id-token: write}
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: dist, path: dist}
+      - uses: actions/download-artifact@v4
+        with: {name: flatpak-repo}
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Unpack the Flatpak repository
+        id: repo
+        run: |
+          sudo apt-get install -y -qq flatpak >/dev/null
+          tar -xf flatpak-repo.tar
+          [ -f public.gpg ] && echo "signed=true" >> "$GITHUB_OUTPUT" || echo "Not signed: no Flatpak on the site"
+      - if: steps.repo.outputs.signed == 'true'
+        uses: sloppack/sloppack.github.io/publisher@fbdc8e329ca40e0d6048a309c8a52528420ee231
+        with:
+          site: dist
+          base-url: ${{ steps.pages.outputs.base_url }}
+          repo: repo
+          key: public.gpg
+          app-id: ${{ env.APP_ID }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

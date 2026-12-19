@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Signal Garden
+Comment=Interactive Vue art demo from sloppack
+Exec=io.github.sloppack.DemoVue
+Icon=io.github.sloppack.DemoVue
+Categories=Graphics;
+Terminal=false
