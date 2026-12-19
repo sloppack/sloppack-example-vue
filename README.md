@@ -1,5 +1,7 @@
 # Demo · Signal Garden
 
+[![Download on sloppack](https://sloppack.github.io/badge.svg)](https://sloppack.github.io/apps/sloppack/sloppack-example-vue/)
+
 A fan of radiant signals. A small interactive vue example in the [sloppack](https://sloppack.github.io/) art series.
 
 [Open the artwork](https://sloppack.github.io/sloppack-example-vue/) · Move **Frequency** and save a standalone SVG print.
