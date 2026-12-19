@@ -70,9 +70,13 @@ jobs:
       - name: Unpack the Flatpak repository
         id: repo
         run: |
-          sudo apt-get install -y -qq flatpak >/dev/null
           tar -xf flatpak-repo.tar
-          [ -f public.gpg ] && echo "signed=true" >> "$GITHUB_OUTPUT" || echo "Not signed: no Flatpak on the site"
+          if [ -f public.gpg ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq flatpak >/dev/null
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Not signed (no FLATPAK_GPG_PRIVATE_KEY secret): the page is deployed without the Flatpak"
+          fi
       - if: steps.repo.outputs.signed == 'true'
         uses: sloppack/sloppack.github.io/publisher@fbdc8e329ca40e0d6048a309c8a52528420ee231
         with:
