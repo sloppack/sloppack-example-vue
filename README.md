@@ -1,4 +1,4 @@
-# Signal Garden
+# Demo · Signal Garden
 
 A fan of radiant signals. A small interactive vue example in the [sloppack](https://sloppack.github.io/) art series.
 

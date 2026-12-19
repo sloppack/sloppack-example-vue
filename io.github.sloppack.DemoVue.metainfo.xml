@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="web-application">
+  <id>io.github.sloppack.DemoVue</id>
+  <name>Demo · Signal Garden</name>
+  <metadata_license>CC0-1.0</metadata_license>
+  <developer id="io.github.sloppack"><name>sloppack</name></developer>
+  <summary>Vue · A fan of radiant signals</summary>
+  <summary xml:lang="de">Vue · Ein Fächer aus leuchtenden Signalen</summary>
+  <summary xml:lang="es">Vue · Un abanico de señales radiantes</summary>
+  <summary xml:lang="fr">Vue · Un éventail de signaux lumineux</summary>
+  <description>
+    <p>Explore this Vue demo in your browser. Adjust the slider to change the composition, then save your own SVG print.</p>
+    <p xml:lang="de">Öffne diese Demo mit Vue im Browser. Verändere die Komposition mit dem Schieberegler und speichere dein Bild als SVG.</p>
+    <p xml:lang="es">Abre esta demo de Vue en tu navegador. Modifica la composición con el control deslizante y guarda tu obra en SVG.</p>
+    <p xml:lang="fr">Ouvrez cette démo Vue dans votre navigateur. Modifiez la composition avec le curseur et enregistrez votre création au format SVG.</p>
+  </description>
+  <launchable type="url">https://sloppack.github.io/sloppack-example-vue/</launchable>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Signal Garden · Vue</caption>
+      <image type="source">https://raw.githubusercontent.com/sloppack/sloppack-example-vue/d39717634691b66c03d07ec2ab60a2ad72fc0183/preview.png</image>
+    </screenshot>
+  </screenshots>
+</component>
