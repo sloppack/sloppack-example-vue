@@ -6,11 +6,12 @@ runtime-version: '50'
 sdk: org.gnome.Sdk
 command: io.github.sloppack.DemoVue
 finish-args:
-  # Its own window; no network, no files (saving goes through the file chooser portal).
+  # Its own window; no network. The app can write SVG exports only to Downloads.
   - --socket=wayland
   - --socket=fallback-x11
   - --share=ipc
   - --device=dri
+  - --filesystem=xdg-download
 modules:
   - name: demo
     buildsystem: simple

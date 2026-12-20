@@ -8,6 +8,8 @@ Usage: sloppack-demo.py APP_ID TITLE SITE_DIRECTORY
 
 import functools
 import http.server
+import os
+from pathlib import Path
 import sys
 import threading
 
@@ -37,13 +39,24 @@ def serve():
 
 def save_download(session, download, window):
     def decide(download, suggested):
-        def chosen(dialog, result):
-            try:
-                download.set_destination(dialog.save_finish(result).get_path())
-            except GLib.Error:
-                download.cancel()
-
-        Gtk.FileDialog(initial_name=suggested).save(window, None, chosen)
+        # A GTK file chooser requires a portal request. Some desktop portal
+        # backends reject chooser requests from these web-view sandboxes, which
+        # leaves the download stuck. Flatpak grants only the Downloads folder.
+        folder = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DOWNLOAD)
+        folder = folder or os.path.expanduser("~/Downloads")
+        try:
+            Path(folder).mkdir(parents=True, exist_ok=True)
+            filename = Path(suggested or f"{APP_ID}.svg").name
+            target = Path(folder) / filename
+            stem, suffix = target.stem, target.suffix
+            counter = 1
+            while target.exists():
+                target = Path(folder) / f"{stem}-{counter}{suffix}"
+                counter += 1
+            download.set_destination(str(target))
+        except (OSError, GLib.Error) as error:
+            print(f"Could not save download: {error}", file=sys.stderr)
+            download.cancel()
         return True
 
     download.connect("decide-destination", decide)

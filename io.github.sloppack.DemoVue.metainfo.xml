@@ -31,6 +31,14 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.0.1" date="2026-12-20">
+      <description>
+        <p>SVG exports now save to the Downloads folder without opening the file chooser portal.</p>
+        <p xml:lang="de">SVG-Exporte werden jetzt direkt im Downloads-Ordner gespeichert, ohne den Dateiauswahl-Portal zu öffnen.</p>
+        <p xml:lang="es">Las exportaciones SVG ahora se guardan en Descargas sin abrir el portal de selección de archivos.</p>
+        <p xml:lang="fr">Les exports SVG sont maintenant enregistrés dans Téléchargements sans ouvrir le portail de sélection de fichiers.</p>
+      </description>
+    </release>
     <release version="1.0.0" date="2026-12-19">
       <description><p>The demo as a desktop app (Flatpak).</p></description>
     </release>
